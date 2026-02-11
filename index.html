@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LoveConnect 💖</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    color: white;
+}
+
+header {
+    padding: 20px;
+}
+
+.profile-form {
+    background: white;
+    color: black;
+    padding: 20px;
+    margin: 20px auto;
+    width: 300px;
+    border-radius: 10px;
+}
+
+.profile-form input {
+    display: block;
+    width: 90%;
+    padding: 8px;
+    margin: 10px auto;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    background: #ff4b5c;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #ff1e3c;
+}
+
+.profiles {
+    margin-top: 30px;
+}
+
+.profile-card {
+    background: white;
+    color: black;
+    width: 250px;
+    padding: 15px;
+    margin: 15px auto;
+    border-radius: 10px;
+}
+
+.like-btn {
+    background: #28a745;
+    margin-top: 10px;
+}
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>LoveConnect 💖</h1>
+        <p>Find your perfect match</p>
+    </header>
+
+    <section class="profile-form">
+        <h2>Create Your Profile</h2>
+        <input type="text" id="name" placeholder="Your Name">
+        <input type="number" id="age" placeholder="Your Age">
+        <input type="text" id="interest" placeholder="Your Interests">
+        <button onclick="createProfile()">Create Profile</button>
+    </section>
+
+    <section class="profiles">
+        <h2>Discover People</h2>
+        <div id="profileList"></div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+<script>let profiles = JSON.parse(localStorage.getItem("profiles")) || [];
+
+function saveProfiles() {
+    localStorage.setItem("profiles", JSON.stringify(profiles));
+}
+
+function createProfile() {
+    const name = document.getElementById("name").value;
+    const age = document.getElementById("age").value;
+    const interest = document.getElementById("interest").value;
+
+    if (!name || !age || !interest) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    const profile = {
+        id: Date.now(),
+        name,
+        age,
+        interest,
+        likes: 0
+    };
+
+    profiles.push(profile);
+    saveProfiles();
+    displayProfiles();
+
+    document.getElementById("name").value = "";
+    document.getElementById("age").value = "";
+    document.getElementById("interest").value = "";
+}
+
+function displayProfiles() {
+    const profileList = document.getElementById("profileList");
+    profileList.innerHTML = "";
+
+    profiles.forEach(profile => {
+        const card = document.createElement("div");
+        card.className = "profile-card";
+
+        card.innerHTML = `
+            <h3>${profile.name}, ${profile.age}</h3>
+            <p>❤️ ${profile.interest}</p>
+            <p>👍 Likes: ${profile.likes}</p>
+            <button class="like-btn" onclick="likeProfile(${profile.id})">
+                Like 💕
+            </button>
+        `;
+
+        profileList.appendChild(card);
+    });
+}
+
+function likeProfile(id) {
+    const profile = profiles.find(p => p.id === id);
+    profile.likes++;
+    saveProfiles();
+    displayProfiles();
+
+    if (profile.likes >= 3) {
+        alert("💘 It's getting serious with " + profile.name + "!");
+    }
+}
+
+displayProfiles();
+</script>
+</html>
